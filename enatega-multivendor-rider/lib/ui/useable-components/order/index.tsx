@@ -239,6 +239,7 @@ const Order = ({
       ]}
     >
       <TouchableOpacity
+        testID={`rider-order-card-${_id}`}
         accessibilityHint={t("Opens order details")}
         accessibilityRole="button"
         activeOpacity={0.82}
@@ -309,6 +310,7 @@ const Order = ({
 
       {tab === "new_orders" && (
         <TouchableOpacity
+          testID="rider-assign-order-button"
           accessibilityRole="button"
           disabled={loadingAssignOrder}
           onPress={() => mutateAssignOrder({ variables: { id: _id } })}

@@ -237,6 +237,7 @@ const LoginScreen = () => {
                       }}
                     >
                       <TextInput
+                        testID="rider-login-username-input"
                         className="flex-1 h-12 text-base"
                         style={{ color: appTheme.fontMainColor }}
                         placeholder={t("Email")}
@@ -263,6 +264,7 @@ const LoginScreen = () => {
                       }}
                     >
                       <TextInput
+                        testID="rider-login-password-input"
                         className="flex-1 h-12 text-base"
                         style={{ color: appTheme.fontMainColor }}
                         placeholder={t("Password")}
@@ -289,6 +291,7 @@ const LoginScreen = () => {
                       </Text>
                     )}
                     <CustomContinueButton
+                      testID="rider-login-submit-button"
                       title={t("Login")}
                       onPress={() => handleSubmit()}
                       disabled={isLogging}

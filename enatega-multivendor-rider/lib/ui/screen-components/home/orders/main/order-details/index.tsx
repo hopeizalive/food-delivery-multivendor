@@ -834,6 +834,7 @@ export default function OrderDetailScreen() {
               {/* Pick up Button */}
               {tab === "processing" && canPickupOrderForMode(order, mode) && (
                   <TouchableOpacity
+                    testID="rider-pickup-button"
                     className="h-14 rounded-3xl py-3 w-full mt-4 mb-10"
                     style={{ backgroundColor: appTheme.primary }}
                     disabled={loadingOrderStatus}
@@ -858,6 +859,7 @@ export default function OrderDetailScreen() {
 
               {tab == "processing" && canDeliverOrderForMode(order, mode) && (
                 <TouchableOpacity
+                  testID="rider-mark-delivered-button"
                   className="h-14 rounded-3xl py-3 w-full mt-4 mb-10"
                   style={{ backgroundColor: appTheme.primary }}
                   disabled={loadingOrderStatus}

@@ -21,7 +21,7 @@ const FoodItem = ({ item, currentTheme, configuration, onPress }) => {
     item?.image && String(item.image).trim() !== '' ? item.image : IMAGE_LINK
 
   return (
-    <TouchableOpacity style={[styles(currentTheme).foodItemContainer, isOutOfStock && styles(currentTheme).disabledItem]} activeOpacity={0.8} disabled={isOutOfStock} onPress={onPress} >
+    <TouchableOpacity testID={`menu-food-item-${item._id}`} style={[styles(currentTheme).foodItemContainer, isOutOfStock && styles(currentTheme).disabledItem]} activeOpacity={0.8} disabled={isOutOfStock} onPress={onPress} >
       <View style={styles(currentTheme).imageContainer}>
         <ShimmerImage
           imageUrl={imageUrl}

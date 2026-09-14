@@ -1034,6 +1034,7 @@ function Checkout(props) {
                 ]}
               >
                 <TouchableOpacity
+                  testID="customer-place-order-button"
                   disabled={loadingOrder}
                   activeOpacity={0.7}
                   onPress={() => {

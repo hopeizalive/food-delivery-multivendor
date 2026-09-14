@@ -59,6 +59,7 @@ function CartComponent(props) {
         </TouchableOpacity>
       </View>
         <TouchableOpacity
+          testID="item-detail-add-to-cart-button"
           activeOpacity={0.7}
           onPress={props?.onPress.bind(this, quantity)}
           style={[styles(currentTheme).btnContainer, !props?.disabled && styles(currentTheme).btnContainerPending]}>
