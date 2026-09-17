@@ -34,6 +34,11 @@ const singleVendorDemoCredentials = {
   password: Constants.expoConfig?.extra?.singleVendorCustomerDemoPassword ?? ''
 }
 
+const multiVendorDemoCredentials = {
+  email: Constants.expoConfig?.extra?.multiVendorCustomerDemoEmail ?? '',
+  password: Constants.expoConfig?.extra?.multiVendorCustomerDemoPassword ?? ''
+}
+
 export const useLogin = () => {
   const { t, i18n } = useTranslation()
   const Analytics = analytics()
@@ -45,13 +50,15 @@ export const useLogin = () => {
   const emailExistDocument =
     mode === APP_MODES.SINGLE ? EMAIL_EXIST_SINGLE_VENDOR : EMAIL
   const initialEmail =
-    mode === APP_MODES.SINGLE ? singleVendorDemoCredentials.email : ''
+    mode === APP_MODES.SINGLE
+      ? singleVendorDemoCredentials.email
+      : multiVendorDemoCredentials.email
   const [email, setEmail] = useState(initialEmail)
   const emailRef = useRef(initialEmail)
   const [password, setPassword] = useState(
     mode === APP_MODES.SINGLE
       ? singleVendorDemoCredentials.password
-      : ''
+      : multiVendorDemoCredentials.password
   )
   const [showPassword, setShowPassword] = useState(true)
   const [emailError, setEmailError] = useState(null)
@@ -88,8 +95,8 @@ export const useLogin = () => {
         emailRef.current === singleVendorDemoCredentials.email
       ) {
         setPassword(singleVendorDemoCredentials.password)
-      } else if (emailRef.current === 'demo-customer@enatega.com') {
-        setPassword('123123')
+      } else if (emailRef.current === multiVendorDemoCredentials.email) {
+        setPassword(multiVendorDemoCredentials.password)
       } else {
         setPassword('')
       }

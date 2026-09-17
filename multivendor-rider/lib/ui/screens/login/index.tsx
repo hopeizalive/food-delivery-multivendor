@@ -36,13 +36,14 @@ import { CustomContinueButton } from "../../useable-components";
 import { useRiderMode } from "@/lib/context/global/rider-mode.context";
 import { RIDER_SERVER_MODES, RiderServerMode } from "@/lib/mode/rider-mode";
 
+// Matches mock-api/src/data.js's seeded riderAccount (rider-demo / demo1234).
 const multiVendorDemoCredentials: ILoginInitialValues = {
   username:
     process.env.EXPO_PUBLIC_MULTI_VENDOR_RIDER_DEMO_USERNAME ??
-    (__DEV__ ? "ryanabotreef" : ""),
+    (__DEV__ ? "rider-demo" : ""),
   password:
     process.env.EXPO_PUBLIC_MULTI_VENDOR_RIDER_DEMO_PASSWORD ??
-    (__DEV__ ? "Rider@123" : ""),
+    (__DEV__ ? "demo1234" : ""),
 };
 
 const singleVendorDemoCredentials: ILoginInitialValues = {

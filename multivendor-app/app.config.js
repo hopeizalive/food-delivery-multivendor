@@ -26,7 +26,7 @@ module.exports = () => {
   ]
 
   return {
-    name: 'Enatega Multi',
+    name: 'ADL Foods',
     scheme: 'enategamultivendor',
     version: '1.1.41',
     description:
@@ -93,7 +93,7 @@ module.exports = () => {
       color: '#90E36D',
       icon: './assets/not-icon.png',
       androidMode: 'default',
-      androidCollapsedTitle: 'Enatega Multivendor'
+      androidCollapsedTitle: 'ADL Foods'
     },
     android: {
       versionCode: 144,
@@ -175,7 +175,7 @@ module.exports = () => {
         'expo-location',
         {
           locationAlwaysAndWhenInUsePermission:
-            'Allow $Enatega Multivendor to use your location.'
+            'Allow ADL Foods to use your location.'
         }
       ],
       '@react-native-firebase/app',
@@ -217,6 +217,14 @@ module.exports = () => {
       singleVendorCustomerDemoPassword:
         process.env.EXPO_PUBLIC_SINGLE_VENDOR_CUSTOMER_DEMO_PASSWORD ??
         (process.env.NODE_ENV !== 'production' ? 'Customer@12345' : ''),
+      // Matches mock-api/src/data.js's seeded customerAccount (demo@enatega.com
+      // / demo1234) - used to prefill multivendor-mode login for the demo.
+      multiVendorCustomerDemoEmail:
+        process.env.EXPO_PUBLIC_MULTI_VENDOR_CUSTOMER_DEMO_EMAIL ??
+        (process.env.NODE_ENV !== 'production' ? 'demo@enatega.com' : ''),
+      multiVendorCustomerDemoPassword:
+        process.env.EXPO_PUBLIC_MULTI_VENDOR_CUSTOMER_DEMO_PASSWORD ??
+        (process.env.NODE_ENV !== 'production' ? 'demo1234' : ''),
       liveActivity: {
         appGroupId: 'group.com.enatega.multivendor.shared',
         appScheme: 'enategamultivendor',

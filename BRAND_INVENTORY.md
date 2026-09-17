@@ -1,5 +1,90 @@
 # Brand Inventory & Rebrand Plan
 
+## ADL Foods rebrand — Pass 1 status (visual-only, Expo apps)
+
+New brand: **ADL Foods** ("ADL" = Arabic for "Insaf"/justice). Scope agreed for
+this pass: the 3 Expo apps only (`multivendor-app`, `multivendor-rider`,
+`multivendor-store`) — web/admin/singlevendor-admin untouched. Depth: app
+icon + display name + other genuinely on-screen/user-facing strings only —
+i18n locale files (170+ files, "just keys") explicitly deferred, as are
+bundle IDs/EAS slugs/Firebase project/API domains (Step 1/4 in this doc,
+flagged below as business/infra decisions, not touched). **Nothing committed
+or pushed — all changes are local working-tree edits.** A local-only backup
+branch (`backup/pre-adl-rebrand-<timestamp>`) was created at the pre-rebrand
+commit before any edits, in case anything needs reverting.
+
+**Icon/wordmark**: no image-editing tool was available (no ImageMagick/sharp/
+PIL), so a simple flat icon was generated locally via PowerShell
+`System.Drawing` (script + source PNGs kept at `.rebrand-assets/` in the repo
+root, not committed) — a solid terracotta (`#E85D2F`) square with a bold
+white "ADL" monogram, plus a matching "ADL Foods" wordmark (461×77, same
+canvas as the original) and a white-on-transparent Android notification
+silhouette icon. Deliberately simple per instruction ("use simple brand icon,
+do not complex thing") — a real design pass (per this doc's own Step 3) is a
+separate, later effort.
+
+**Done, per app:**
+- **multivendor-app**: `app.config.js` `name` ('ADL Foods'),
+  `androidCollapsedTitle`, and the `expo-location`
+  `locationAlwaysAndWhenInUsePermission` string (iOS/Android native permission
+  dialog — also fixed a pre-existing stray `$` typo in the old text);
+  `assets/icon.png`, `assets/appIcon.png`, `assets/not-icon.png` (notification
+  icon) replaced; `src/components/Splash/assets/wordmarkNavy.png` +
+  `wordmarkWhite.png` (the actually-imported runtime copies, per
+  `AnimatedSplash.js`'s `require()` paths — not the `splash_claud_assets/`
+  duplicates) replaced; `DeliveredStatus.js` `appName` default prop and its
+  `orderCollectedMessage` fallback text, and `OrderConfirmation.js`'s
+  `appName` fallback, updated to "ADL Foods".
+- **multivendor-rider**: `app.config.js` `name` ('ADL Foods Rider') and its
+  own `locationAlwaysAndWhenInUsePermission` string;
+  `lib/assets/images/icon.png` + `appIcon.png` replaced;
+  `lib/ui/useable-components/splash/assets/wordmarkNavy.png` +
+  `wordmarkWhite.png` (runtime copies per that app's own `AnimatedSplash.tsx`)
+  replaced; `lib/services/background-location.ts` background-tracking
+  notification title; `lib/ui/useable-components/location-permission/index.tsx`'s
+  two in-app permission-rationale strings.
+- **multivendor-store**: `app.json` `name` ('ADL Foods Store');
+  `lib/assets/images/icon.png` + `appIcon.png` replaced. No other hardcoded
+  on-screen "Enatega" strings found in this app (the drawer/AnimatedSplash
+  matches this doc originally flagged turned out to be stale — only an
+  internal AsyncStorage key, a code comment, and real `enatega.com` links
+  remain, all left alone). Store's iOS location permission text already uses
+  `$(PRODUCT_NAME)` variable substitution, so it picks up the new name
+  automatically — nothing to edit there.
+
+**Explicitly NOT touched this pass** (by design, not oversight):
+- All locale/translation files (`translations/*.js`, `languages/*.js`) —
+  deferred per this turn's scope, since they're "just keys" for now.
+- `app.config.js`/`app.json` `slug`, `scheme`, `bundleIdentifier`, Android
+  `package`, EAS `owner` — changing these breaks store listings/deep links
+  for already-published apps; Step 1 in this doc flags this as a business
+  decision, not a text edit.
+- `google-services.json`/`GoogleService-Info.plist` (Firebase project) and
+  the live API domains (`aws-server-v2.enatega.com`, the Railway/Render
+  URLs) — shared infra across all six apps, one decision not six.
+- The `description` field in `app.config.js`/`app.json` (Expo/EAS metadata,
+  not shown in-app) — still says "Enatega is a starter kit..." in generic
+  template language; left as-is since it reads as boilerplate copy that
+  needs an actual rewrite, not a find/replace, and isn't user-visible in the
+  running app.
+- `ENATEGA_BRAND_COLORS` constant name (`src/utils/themeColors.js`) — cosmetic
+  internal identifier only, no visual effect either way.
+- iOS widget/Live Activity assets (`targets/widget/`, `WidgetLiveActivity.swift`,
+  `liveActivityService.js`'s `brandName`/resource names) — native Swift +
+  matching `.xcassets` imagesets, genuinely complex to do safely without a
+  native build to verify against; skipped per "do not complex thing".
+- Real outbound URLs (privacy policy, website, app/play store links) — left
+  pointing at the real `enatega.com`/store URLs since they're live links, not
+  cosmetic text; redirecting these is an infra/legal decision, not a rebrand
+  text pass.
+
+**Not yet done / next steps if this continues:** web/admin/singlevendor-admin
+apps (deferred by scope choice, not started); the full i18n locale sweep;
+the Step 1 business decisions (bundle IDs, Firebase, domains) needed before
+any store-facing rebrand is real; a proper designed icon/wordmark to replace
+this pass's placeholder monogram.
+
+
 Scope: case-insensitive `enatega` search across the whole repo, excluding
 `node_modules`, `.git`, and build output (ripgrep respected `.gitignore`,
 which already excludes these). **Total: 3,584 occurrences across 278 files**,

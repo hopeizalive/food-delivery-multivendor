@@ -29,13 +29,14 @@ import { CustomContinueButton } from "../../useable-components";
 import { useStoreMode } from "@/lib/context/global/store-mode.context";
 import { STORE_SERVER_MODES, StoreServerMode } from "@/lib/mode/store-mode";
 
+// Matches mock-api/src/data.js's seeded restaurantAccount (store-demo / demo1234).
 const multiVendorDemoCredentials: ILoginInitialValues = {
   username:
     process.env.EXPO_PUBLIC_MULTI_VENDOR_STORE_DEMO_USERNAME ??
-    (__DEV__ ? "FalafelTmeer@yopmail.com" : ""),
+    (__DEV__ ? "store-demo" : ""),
   password:
     process.env.EXPO_PUBLIC_MULTI_VENDOR_STORE_DEMO_PASSWORD ??
-    (__DEV__ ? "Yalla0014yalla0014@" : ""),
+    (__DEV__ ? "demo1234" : ""),
 };
 
 const singleVendorDemoCredentials: ILoginInitialValues = {
