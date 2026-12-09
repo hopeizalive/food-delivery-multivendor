@@ -338,6 +338,7 @@ function Cart(props) {
                 </View>
                 {isLoggedIn && profile ? (
                   <PrimaryButton
+                    testID="customer-cart-checkout-button"
                     label={t('checkoutBtn')}
                     disabled={isBelowMinimumOrder}
                     onPress={() => {

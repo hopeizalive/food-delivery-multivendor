@@ -362,6 +362,7 @@ const Order = ({
               {/* Accept */}
               {handlePresentModalPress && (
                 <TouchableOpacity
+                  testID="store-accept-order-button"
                   accessibilityRole="button"
                   onPress={() => handlePresentModalPress(order)}
                   style={[

@@ -136,6 +136,7 @@ const SetTimeScreenAndAcceptOrder = ({
 
       <View>
         <CustomContinueButton
+          testID="store-accept-order-done-button"
           disabled={isSubmitting}
           isLoading={isSubmitting}
           style={{ backgroundColor: appTheme.primary }}

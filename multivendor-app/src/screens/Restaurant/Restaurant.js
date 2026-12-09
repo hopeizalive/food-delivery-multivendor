@@ -758,6 +758,7 @@ const FoodRow = React.memo(function FoodRow({ configuration, currentTheme, item,
   return (
     <Pressable
       android_disableSound
+      testID={`menu-food-item-${item?._id}`}
       onPress={() => onPressItem(item)}
       style={({ pressed }) => ({
         paddingHorizontal: scale(12),

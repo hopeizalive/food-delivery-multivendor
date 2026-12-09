@@ -212,6 +212,7 @@ const LoginScreen = () => {
                       }}
                     >
                       <TextInput
+                        testID="store-login-username-input"
                         className="flex-1 h-12 text-bas"
                         style={{ color: appTheme.fontMainColor }}
                         placeholder={t("Username or Email")}
@@ -241,6 +242,7 @@ const LoginScreen = () => {
                       }}
                     >
                       <TextInput
+                        testID="store-login-password-input"
                         className="flex-1 h-12 text-base"
                         style={{ color: appTheme.fontMainColor }}
                         placeholder={t("Password")}
@@ -274,6 +276,7 @@ const LoginScreen = () => {
                     )}
                     {/* Login Button */}
                     <CustomContinueButton
+                      testID="store-login-submit-button"
                       title={t("Login")}
                       disabled={isLogging || isSwitchingMode}
                       isLoading={isLogging}
